@@ -23,6 +23,12 @@ parameters:
     - 中国北部
     - 中国南部
 
+variables:
+  - name: Mark
+    value: Ma
+  - name: Sex
+    value: Male
+
 pool:
   vmImage: ubuntu-latest
 
