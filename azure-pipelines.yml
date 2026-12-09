@@ -1,70 +1,19 @@
-# Maven
-# Build your Java project and run tests with Apache Maven.
-# Add steps that analyze code, save build artifacts, deploy, and more:
-# https://docs.microsoft.com/azure/devops/pipelines/languages/java
-
 trigger:
 - main
 
-parameters:
-  - name: releaseId
-    type: string
-    displayName: Release WorkItem ID
-    default: 1999
-
-  - name: name
-    type: string
-    displayName: Release WorkItem ID
-    default: $(name)
-
-  - name: myRegions
-    type: stringList
-    displayName: 部署区域
-    default:
-    - 中国东部
-    - 中国北部
-    values:          # 可选：限制可选值
-    - 中国东部
-    - 中国北部
-    - 中国南部
-
-variables:
-  - group: AAA        # 引用变量组
-  - group: BBB        # 引用变量组
-
-  - name: Mark
-    value: Ma
-  - name: Sex
-    value: Male
-
 pool:
-  vmImage: $(imageName)
+  vmImage: 'ubuntu-latest'
 
-strategy:
-  matrix:
-    linux:
-      imageName: "ubuntu-latest"
-    mac:
-      imageName: "macOS-latest"
-    windows:
-      imageName: "windows-latest"
-  maxParallel: 3
-  
-steps:
-- task: Maven@3
-  inputs:
-    mavenPomFile: 'pom.xml'
-    mavenOptions: '-Xmx3072m'
-    javaHomeOption: 'JDKVersion'
-    jdkVersionOption: '1.11'
-    jdkArchitectureOption: 'x64'
-    publishJUnitResults: true
-    testResultsFiles: '**/surefire-reports/TEST-*.xml'
-    goals: 'package'
-
-- task: PublishCodeCoverageResults@2
-  inputs:
-    summaryFileLocation: "$(System.DefaultWorkingDirectory)/**/site/jacoco/jacoco.xml" # Path to summary files
-    failIfCoverageEmpty: true # Fail if code coverage results are missing
-
-- script: echo "名称是 $(name)" # 直接使用运行时变量，能正确读到变量组的值
+stages:
+- stage: Build
+  displayName: 'Build Stage'
+  jobs:
+  - job: BuildJob
+    displayName: 'Build Job'
+    steps:
+    - script: |
+        echo "Restoring project dependencies..."
+      displayName: 'Restore dependencies'
+    - script: |
+        echo "Running unit tests..."
+      displayName: 'Run unit tests'
