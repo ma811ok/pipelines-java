@@ -52,4 +52,9 @@ steps:
     testResultsFiles: '**/surefire-reports/TEST-*.xml'
     goals: 'package'
 
+- task: PublishCodeCoverageResults@2
+  inputs:
+    summaryFileLocation: "$(System.DefaultWorkingDirectory)/**/site/jacoco/jacoco.xml" # Path to summary files
+    failIfCoverageEmpty: true # Fail if code coverage results are missing
+
 - script: echo "名称是 $(name)" # 直接使用运行时变量，能正确读到变量组的值
