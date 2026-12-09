@@ -12,6 +12,11 @@ parameters:
     displayName: Release WorkItem ID
     default: 1999
 
+  - name: name
+    type: string
+    displayName: Release WorkItem ID
+    default: $(name)
+
   - name: myRegions
     type: stringList
     displayName: 部署区域
@@ -24,6 +29,9 @@ parameters:
     - 中国南部
 
 variables:
+  - group: AAA        # 引用变量组
+  - group: BBB        # 引用变量组
+
   - name: Mark
     value: Ma
   - name: Sex
