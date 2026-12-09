@@ -6,6 +6,12 @@
 trigger:
 - main
 
+parameters:
+  - name: releaseId
+    type: string
+    displayName: Release WorkItem ID
+    default: 1999
+
 pool:
   vmImage: ubuntu-latest
 
