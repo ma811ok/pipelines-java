@@ -5,6 +5,15 @@ pool:
   vmImage: 'ubuntu-latest'
 
 stages:
+- stage: firststep
+  displayName: run this first
+  jobs:
+  - job: firstjob
+    timeoutInMinutes: 1
+    displayName: 1st job
+    steps:
+    - bash: echo "Hello world"
+
 - stage: Build
   displayName: 'Build Stage'
   jobs:
