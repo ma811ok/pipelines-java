@@ -14,6 +14,17 @@ stages:
     steps:
     - bash: echo "Hello world"
 
+- stage: mageinstall
+  displayName: 'Install Mage'
+  jobs:
+  - job: installmage
+    steps:
+    - task: GoTool@0
+      inputs:
+        version: '1.22' # 指定你的 Go 版本
+    - script: |
+        go install github.com/magefile/mage@latest
+
 - stage: Build
   displayName: 'Build Stage'
   jobs:
